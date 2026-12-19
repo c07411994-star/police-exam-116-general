@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>116三等警特｜刑法總則互動式複習工作台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .step-connector {
+      position: relative;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      color: #334155;
+      background-color: transparent;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">116三等警特｜刑法總則互動複習</h1>
+            <p class="text-xs text-slate-500 truncate">依筆記本「刑法分則」內 11 堂撲馬刑總課程整理</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="flex items-center gap-2 text-xs text-slate-600">
+            <span>熟練度</span>
+            <div class="w-24 sm:w-28 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="globalProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="globalProgressText" class="font-semibold text-slate-800">0/11</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pt-3 pb-1 no-scrollbar" aria-label="主要功能選單">
+        <button data-tab="overview" class="nav-tab tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>1-2-3-4 架構</span>
+        </button>
+        <button data-tab="modules" class="nav-tab tab-inactive flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>核心考點庫</span>
+        </button>
+        <button data-tab="simulator" class="nav-tab tab-inactive flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="git-branch" class="w-4 h-4"></i>
+          <span>案例推演器</span>
+        </button>
+        <button data-tab="templates" class="nav-tab tab-inactive flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>申論模板</span>
+        </button>
+        <button data-tab="quiz" class="nav-tab tab-inactive flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>觀念速測</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 card-shadow">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-medium">
+              <i data-lucide="target" class="w-3.5 h-3.5"></i>
+              <span>三等警特申論解題核心</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">犯罪審查四步驟：1 → 2 → 3 → 4</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              考試時先以「九大犯罪」掃過題目、決定下幾個標題；每個標題底下依序跑過四個步驟，任何一步卡住即不成立該罪。若是未遂犯，則改為 <strong class="text-amber-300">2 → 1 → 3 → 4 → 5（不能未遂 A+B）</strong>。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-800 p-1 rounded-xl self-start">
+            <button id="modeNormalBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 transition-colors">
+              既遂審查 (1-2-3-4)
+            </button>
+            <button id="modeAttemptBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+              未遂審查 (2-1-3-4-5)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Step Flow -->
+      <div id="stepFlowGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Selected Step Detail -->
+      <div id="stepDetailCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow"></div>
+
+      <!-- 11 Lessons Mastery Checklist -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">11 堂課複習清單</h3>
+            <p class="text-xs text-slate-500">勾選已掌握的課程單元，進度會儲存在瀏覽器中</p>
+          </div>
+          <button id="resetProgressBtn" class="text-xs text-slate-500 hover:text-rose-600 underline self-start sm:self-auto">
+            重設進度
+          </button>
+        </div>
+        <div id="lessonChecklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Modules / Key Points -->
+    <section id="tab-modules" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="moduleSearchInput" type="text" placeholder="搜尋考點、法條或關鍵字（如：保證人、§26、打擊錯誤）"
+            class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400" />
+        </div>
+        <div id="moduleFilterChips" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="modulesCount" class="text-xs text-slate-500"></div>
+      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: Case Simulator -->
+    <section id="tab-simulator" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">互動案例審查推演器</h2>
+            <p class="text-xs text-slate-500">挑選課程經典考題，逐階檢驗構成要件、違法性與罪責，並檢視擬答結構</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium self-start">含擬答一鍵複製</span>
+        </div>
+
+        <div id="scenarioButtons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="simulatorWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+    </section>
+
+    <!-- TAB 4: Essay Templates -->
+    <section id="tab-templates" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">三等警特申論寫作模板庫</h2>
+          <p class="text-xs text-slate-500">把「客觀上…／主觀上…／違法性…／有責性…」標準句型練成肌肉記憶</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="templateSearchInput" type="text" placeholder="篩選模板..."
+            class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15" />
+        </div>
+      </div>
+
+      <div id="templatesList" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 5: Quiz -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">116三等警特｜刑總觀念速測（10題）</h2>
+          <p class="text-xs text-slate-500">題目全部取自筆記本中撲馬刑總 11 課之關鍵爭點與陷阱</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <div class="text-xs text-slate-500">目前得分</div>
+            <div id="quizScoreDisplay" class="text-lg font-bold text-slate-900">0 / 10</div>
+          </div>
+          <button id="restartQuizBtn" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+            重新作答
+          </button>
+        </div>
+      </div>
+
+      <div id="quizList" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm shadow-lg toast-enter flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">已複製</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>資料來源：NotebookLM「刑法分則」內撲馬刑法總則第 1–11 課</span>
+      <span>專為 116 年三等警察特考考生設計（單機即可運行）</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- DATA (Grounded strictly in notebook "刑法分則" - Puma 11 lessons) ----------
+    const STEPS_NORMAL = [
+      {
+        id: 'step1',
+        order: '1',
+        tag: '客觀構成要件',
+        title: '行為 → 因果 → 結果',
+        color: 'bg-sky-50 border-sky-200 text-sky-800',
+        badge: 'bg-sky-600 text-white',
+        summary: '檢驗客觀世界發生了什麼事：挑最近的危險行為、認定結果類型，再拉起中間那條因果關係的線。',
+        checkpoints: [
+          '行為：區分「作為」與「不作為（對既存風險之不排除）」。遇不作為（非純正不作為）必論刑法 §15 保證人地位與作為義務。',
+          '結果：區分「實害犯」與「危險犯」（抽象危險犯 vs 具體危險犯）。具體危險犯需個案認定是否產生危險（如 §184）。',
+          '因果關係：先條件關係（非 P 則非 Q），再相當因果關係。若行為與結果間有「介入情勢」，檢驗「反常」與「貢獻」，並搭配三大輔助標準（被害人自我負責、故意回溯禁止、職業危險承擔）。'
+        ],
+        template: '一、客觀上，某甲（未救護／開槍）之行為，係屬……；且與（死亡／受傷／危險）結果間具有條件關係。然（中間介入事件）……依相當因果關係之「反常／貢獻」標準判斷……，故該結果（可／不可）歸責於甲。'
+      },
+      {
+        id: 'step2',
+        order: '2',
+        tag: '主觀構成要件',
+        title: '故意 ／ 過失',
+        color: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+        badge: 'bg-indigo-600 text-white',
+        summary: '檢驗行為人內心想法與客觀事實是否一致；故意不成立時，再視條文是否處罰過失。',
+        checkpoints: [
+          '故意兩條線：① 認知到自己在做危險行為 ② 認知到會造成該結果。',
+          '事實錯誤：無偏離＝「客體錯誤」（原則採法定符合說，故意成立）；有偏離＝「打擊錯誤」（採具體符合說，故意不成立，轉論過失＋未遂）。',
+          '變形考點：結果提前發生、結果延後發生（分第一行為、第二行為、整體行為說）。',
+          '過失：條文「應注意、能注意、未注意」，申論必轉化為學術用語「預見可能性」與「迴避可能性」，並留意多數人共同過失。'
+        ],
+        template: '二、主觀上，甲對於（行為與結果）是否具認知與意欲？……本案主客觀不一致係屬（客體錯誤／打擊錯誤），依（法定符合說／具體符合說），甲（成立／不成立）故意。若不成立故意，另檢討有無預見可能性與迴避可能性，論以過失。'
+      },
+      {
+        id: 'step3',
+        order: '3',
+        tag: '違法性 (R)',
+        title: '阻卻違法事由',
+        color: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        badge: 'bg-emerald-600 text-white',
+        summary: '客觀上「為了保護更重要的利益」而把犯罪推翻掉。',
+        checkpoints: [
+          '常見類型：依法令行為、業務正當行為、正當防衛（對不法侵害）、緊急避難（對緊急危難／好人受害）、得被害人承諾、推測承諾、義務衝突等。',
+          '過當與限制：防衛過當／避難過當（必要性或衡平性沒過 → 仍成罪但得減輕）。防禦者與有責任（挑唆防衛）：意圖挑唆不給防衛；無意圖挑唆先閃避。故意製造危難不給緊急避難。',
+          '主觀認知考點：「偶然防衛」（有客觀防衛事實但無防衛意思 → 不算正當防衛）；「誤想系列」（無客觀事實卻以為有 → 誤想防衛／誤想避難，三學說處理）。'
+        ],
+        template: '三、違法性（R）：甲雖侵害乙之法益，然主張係為保護（法益）而依（正當防衛／緊急避難）阻卻違法。本案（侵害／危難）對象係（壞人／無辜第三人），應檢討必要性（及衡平性）與主觀防衛／避難意思。'
+      },
+      {
+        id: 'step4',
+        order: '4',
+        tag: '有責性 (S)',
+        title: '罪責與期待可能性',
+        color: 'bg-amber-50 border-amber-200 text-amber-800',
+        badge: 'bg-amber-600 text-white',
+        summary: '主觀上檢驗行為人有無「控制自我的能力（小天使）」；若法律無法期待其做合法行為，則阻卻或減輕罪責。',
+        checkpoints: [
+          '核心法理：「期待可能性」（控制自己不要順從小惡魔的能力）。',
+          '責任能力：刑法 §18（年齡）、§19 I/II（精神障礙或心智缺陷）。但若係自行故意或過失招致 → §19 III「原因自由行為」，仍予處罰。',
+          '違法性認識（不法意識）：§16 禁止錯誤、包攝錯誤、容許錯誤（對法律規定誤解，有別於對事實誤認之誤想系列）。',
+          '阻卻罪責的緊急避難：例如被槍指著頭逼去殺人，生命對生命 R 不會過，但期待可能性降為零，得於 S 阻卻罪責。'
+        ],
+        template: '四、有責性（S）：甲無 §18、§19 欠缺或顯著減低責任能力情事（亦無 §19 III 原因自由行為之例外），亦無 §16 不知法律之問題，具備期待可能性，故有責。\n五、結論：甲成立刑法第 ○○ 條……罪。'
+      }
+    ];
+
+    const STEPS_ATTEMPT = [
+      {
+        id: 'a2',
+        order: '2',
+        tag: '先看主觀',
+        title: '須具備「故意」',
+        color: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+        badge: 'bg-indigo-600 text-white',
+        summary: '未遂犯沒有「過失未遂」，因此審查順序把第 2 步拉到最前面：先確定行為人有犯罪故意。',
+        checkpoints: [
+          '行為人須對完整犯罪構成要件具有故意（如殺人故意、竊盜故意）。',
+          '依主客觀混合說，後續著手判斷會以行為人主觀犯罪計畫為基礎。'
+        ],
+        template: '一、主觀上，甲主觀上具有實現（犯罪）之故意。'
+      },
+      {
+        id: 'a1',
+        order: '1',
+        tag: '行為與著手',
+        title: '實行行為＋著手',
+        color: 'bg-sky-50 border-sky-200 text-sky-800',
+        badge: 'bg-sky-600 text-white',
+        summary: '結果未發生（未既遂），檢驗犯罪是否已進行到一半（著手）。',
+        checkpoints: [
+          '著手認定三說：客觀理論（最高法院較偏向）、主觀理論（少數說）、主客觀混合說（多數學者採）。',
+          '主客觀混合說特色：以行為人內心計畫為前提（如誤認屍體仍活著而開槍），判斷行為是否已直接危及法益。'
+        ],
+        template: '二、客觀上，雖未發生既遂結果，然依主客觀混合說，以甲主觀計畫觀察，其（開槍／下毒）行為已達著手階段。'
+      },
+      {
+        id: 'a3',
+        order: '3',
+        tag: '違法性 (R)',
+        title: '阻卻違法事由',
+        color: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        badge: 'bg-emerald-600 text-white',
+        summary: '與既遂犯相同，確認是否有正當防衛、緊急避難等阻卻違法事由。',
+        checkpoints: [
+          '若為防衛行為且未過當，一樣在 R 階段即不罰。',
+          '留意有無誤想防衛／偶然防衛等特殊情境。'
+        ],
+        template: '三、違法性：甲無任何阻卻違法事由。'
+      },
+      {
+        id: 'a4',
+        order: '4',
+        tag: '罪責 (S)',
+        title: '責任與未遂減免',
+        color: 'bg-amber-50 border-amber-200 text-amber-800',
+        badge: 'bg-amber-600 text-white',
+        summary: '確認有責性，並留意是否有中止犯（§27）等後續減免事由。',
+        checkpoints: [
+          '確認甲具責任能力、不法意識與期待可能性。',
+          '至此成立「普通未遂」（如殺人未遂），接著必檢驗第 5 步！'
+        ],
+        template: '四、有責性：甲具責任能力與期待可能性，故暫成立刑法第 ○○ 條未遂犯。'
+      },
+      {
+        id: 'a5',
+        order: '5',
+        tag: '保護傘 (§26)',
+        title: '不能未遂 (A + B)',
+        color: 'bg-rose-50 border-rose-200 text-rose-800',
+        badge: 'bg-rose-600 text-white',
+        summary: '主客觀混合說易使未遂氾濫，故以 §26「A 不能發生犯罪結果 ＋ B 又無危險」逆轉為不罰。',
+        checkpoints: [
+          'A 不能類型檢驗順序（不可亂掉）：① 主體不能（無特定身分，如不作為缺保證人地位）→ ② 客體不能（如對屍體開槍）→ ③ 方法不能（如咖啡加方糖殺人）。',
+          'B 無危險：通常判斷是否出於「重大無知」（如誤認方糖可毒死人）；若只是把別人的小孩看錯，通常不算重大無知。'
+        ],
+        template: '五、不能未遂檢驗（刑法 §26）：本案係屬（主體／客體／方法）不能，符合「行為不能發生犯罪之結果」（A）；另判斷有無危險（B），甲是否出於重大無知……，故（得依 §26 不罰／仍論以普通未遂）。'
+      }
+    ];
+
+    const LESSONS = [
+      { id: 1, title: '第一課：架構', focus: '九大犯罪、1-2-3-4 步驟、考點配分寫法' },
+      { id: 2, title: '第二課：行為', focus: '作為 vs 不作為、§15、七大保證人地位、104台上2570' },
+      { id: 3, title: '第三課：結果', focus: '實害犯 vs 危險犯（抽象／具體危險犯、§184）' },
+      { id: 4, title: '第四課：因果關係＋身分', focus: '條件／相當因果（反常＋貢獻）、三大輔助標準、身分' },
+      { id: 5, title: '第五課：未遂', focus: '2-1-3-4-5、著手三說、§26 不能未遂順序與 A+B' },
+      { id: 6, title: '第六課：故意', focus: '兩條線、客體 vs 打擊錯誤、法定 vs 具體符合說、提前延後' },
+      { id: 7, title: '第七課：過失', focus: '預見／迴避可能性、信賴原則、多數人過失' },
+      { id: 8, title: '第八課：阻卻違法（一）', focus: '正當防衛 vs 緊急避難、挑唆防衛、故意製造危難' },
+      { id: 9, title: '第九課：阻卻違法（二）', focus: '誤想防衛／誤想避難三說 vs 偶然防衛' },
+      { id: 10, title: '第十課：阻卻責任與加減', focus: '期待可能性、§18/§19/§19 III 原因自由行為、§16' },
+      { id: 11, title: '第十一課：複數行為人', focus: '多數／間接正犯、正共犯互斥、共同正犯／教唆／幫助' }
+    ];
+
+    const MODULES = [
+      {
+        id: 'm1',
+        lesson: '第 2 課',
+        category: 'step1',
+        catLabel: '第一步：客觀',
+        title: '作為 vs 不作為 ＆ §15 保證人地位',
+        summary: '「對既存風險之不排除」屬於不作為；非純正不作為必須找到保證人地位與作為義務，不作為才具備刑法上可罰性。',
+        details: [
+          '申論模板：不作為 → 須具作為義務 → 認有無保證人地位（學說整理七大類型，如：法律規定、危險前行為、場所管理者、事實上承擔危險等）→ 依 §15 具可罰性。',
+          '高頻陷阱：醫療法 §60 雖規定醫師有救護義務，但非指醫師在路邊散步見人不救皆一律成罪；另 104 台上 2570 號思考題：副駕駛／後座乘客有無救助義務？',
+          '例外：純粹把不作為定在條文裡的「純正不作為犯」，無須再額外論證保證人地位。'
+        ],
+        examTip: '看到「未告知、未修繕、置之不理、見死不救」，立刻反射寫出「既存風險之不排除＋保證人地位＋§15」。'
+      },
+      {
+        id: 'm2',
+        lesson: '第 3 課',
+        category: 'step1',
+        catLabel: '第一步：客觀',
+        title: '實害犯 vs 危險犯（具體／抽象）',
+        summary: '個人法益多為實害犯，社會／國家法益多為危險犯；具體危險犯需個案檢驗危險是否真實出現。',
+        details: [
+          '實害犯：法益實實在在受侵害（如殺人罪、傷害罪、竊盜罪）。',
+          '具體危險犯：條文要求出現具體危險狀態，須個案認定（如 §184 妨害舟車行駛安全罪「致生公眾往來之危險者」）。',
+          '抽象危險犯：立法者擬制該行為本身即具有危險；在主觀故意層面，只要認知到「狀態」即容易成立故意。'
+        ],
+        examTip: '判斷 §184 柵欄未正常起落案：先抓最近的行為「未告知」，確認不作為與保證人地位，再個案論證兩班列車經過是否致生危險。'
+      },
+      {
+        id: 'm3',
+        lesson: '第 4 課',
+        category: 'step1',
+        catLabel: '第一步：客觀',
+        title: '相當因果關係：介入情勢與五大標準',
+        summary: '行為與結果之間若發生「長方形介入情勢」，就是相當因果關係的考點。',
+        details: [
+          '兩大主要標準：① 反常 vs 正常（依經驗法則預測是否反常，反常則切斷因果） ② 貢獻／風險比較（看前行為還是介入情勢對結果貢獻更高）。',
+          '三大輔助標準：① 被害人自我負責（明知有危險仍自己決定） ② 故意回溯禁止（中間出現第三人故意行為，多作輔助加強） ③ 職業危險承擔（如消防員衝火場、醫師手術失誤）。',
+          '與客觀歸責差異：撲馬指出，客觀歸責理論將「因果＋過失」合併判斷；放天燈案在相當因果架構下會拉起因果，再於第二步以「無過失」判無罪。'
+        ],
+        examTip: '寫作時記得「先條件關係（不作為稱準因果，約八九成不會死即可），再論相當因果關係」。'
+      },
+      {
+        id: 'm4',
+        lesson: '第 5 課',
+        category: 'special',
+        catLabel: '特殊型態',
+        title: '未遂犯 2-1-3-4-5 ＆ §26 不能未遂',
+        summary: '主客觀混合說容易使未遂成立，因此以刑法 §26「A 不能＋B 無危險」作為保護傘。',
+        details: [
+          '著手三說：客觀理論（最高法院偏向）、主觀理論（少數說）、主客觀混合說（多數學說）。',
+          'A 不能檢驗「嚴格順序」：① 主體不能（如不作為犯缺保證人地位） → ② 客體不能（對屍體開槍） → ③ 方法不能（寄 100 包咖啡／加方糖殺人）。已有主體不能就不用寫客體或方法不能。',
+          'B 無危險：常見標準為是否出於「重大無知」（加方糖殺人是重大無知 → 無罪；誤認活人／誤認小孩非重大無知 → 仍論普通未遂）。'
+        ],
+        examTip: '解題一定要照「2 故意 → 1 行為與著手 → 3 R → 4 S → 5 A+B」的順序寫，條理最清楚。'
+      },
+      {
+        id: 'm5',
+        lesson: '第 6 課',
+        category: 'step2',
+        catLabel: '第二步：主觀',
+        title: '故意錯誤：客體錯誤 vs 打擊錯誤',
+        summary: '主觀想的結果與客觀發生的結果不一致時，關鍵在於「有沒有偏離」，決定採哪一學說。',
+        details: [
+          '客體錯誤（無偏離，例如認錯人）：原則採「法定符合說」（條文寫「人」，想殺人也有人死 → 一致 → 故意成立）。',
+          '打擊錯誤（有偏離，例如打歪、子彈穿過誤傷旁人）：採「具體符合說」（主客觀不一致 → 故意不成立 → 另論過失＋對原目標未遂）。',
+          '變形題：結果提前發生、結果延後發生（如誤以為已死而棄屍河邊致溺斃），有三說：第一行為說（殺人既遂）、第二行為說（殺人未遂＋過失致死）、整體行為說（殺人既遂）。'
+        ],
+        examTip: '先寫清楚「有無偏離」再選學說！另外留意：用火箭炮射穿目標打死後方之人，因不屬反常偏離，可能被認為非打擊錯誤。'
+      },
+      {
+        id: 'm6',
+        lesson: '第 7 課',
+        category: 'step2',
+        catLabel: '第二步：主觀',
+        title: '過失犯：預見可能性與迴避可能性',
+        summary: '故意不成立才檢驗過失；切忌只抄法條「應注意能注意未注意」，要寫出學術關鍵字。',
+        details: [
+          '應注意 ＝ 預見可能性（一般理性謹慎之人能否想到會發生此風險，採法定符合思維，對象泛指「人」）。',
+          '能注意 ＝ 迴避可能性（客觀上能否避免風險發生）。',
+          '常搭配概念：信賴原則、多數人共同過失（同一事故常有數人各成立過失犯，不可漏掉檢討）。'
+        ],
+        examTip: '在申論題中，把「應注意」寫成預見可能性、「能注意」寫成迴避可能性，是拿高分的基本門檻。'
+      },
+      {
+        id: 'm7',
+        lesson: '第 8 課',
+        category: 'step3',
+        catLabel: '第三步：違法性',
+        title: '正當防衛 vs 緊急避難 ＆ 權利濫用限制',
+        summary: '看「被害人是誰」最直覺：打壞人＝正當防衛；害到好人＝緊急避難。',
+        details: [
+          '正當防衛：面對現在不法侵害（對象為壞人），檢驗必要性與防衛意思；必要性沒過為「防衛過當」。',
+          '緊急避難：面對緊急危難（侵害到無辜第三人），比防衛多一個「衡平性（法益權衡，自由不能大於生命）」。必要性或衡平性沒過，皆屬「避難過當」。',
+          '權利限制：意圖挑唆防衛 → 不給防衛；無意圖挑唆（防衛者與有責任） → 須先閃避，閃不掉才能反擊；故意製造危難 → 不給緊急避難；特殊職業本應承擔風險者不得主張緊急避難。'
+        ],
+        examTip: '例：獵人想射猛獸或壞人 A 卻打偏誤殺好人 B，檢驗對 B 之罪時，被害人 B 是無辜者，應討論「緊急避難」而非正當防衛！'
+      },
+      {
+        id: 'm8',
+        lesson: '第 9 課',
+        category: 'step3',
+        catLabel: '第三步：違法性',
+        title: '誤想系列（誤想防衛／避難） vs 偶然防衛',
+        summary: '兩者剛好相反，千萬別寫反！',
+        details: [
+          '誤想防衛／誤想避難（對「事實」誤認）：客觀上根本沒有防衛／避難事實，行為人卻以為有。學說有三種解法：① 直接判過失 ② 類推適用判過失 ③ 仍判故意罪名但依過失刑度處理。',
+          '註：誤想系列對應 7–8 種阻卻違法事由，但「推測承諾」本身即為推測，故無所謂誤想推測承諾。',
+          '偶然防衛：客觀上有防衛事實，但行為人「自己不知道」（無主觀防衛意思）→ 因欠缺防衛意思，不能阻卻違法。'
+        ],
+        examTip: '看到題目寫「誤以為對方要開槍／以為發生危難」，先區分是事實誤認（誤想系列，三說並陳）還是法律誤解（§16 容許錯誤）。'
+      },
+      {
+        id: 'm9',
+        lesson: '第 10 課',
+        category: 'step4',
+        catLabel: '第四步：罪責',
+        title: '期待可能性、原因自由行為 (§19 III) 與 §16',
+        summary: '罪責篇圍繞五個字「期待可能性」——法律期待你在一般狀況下能讓小天使壓過小惡魔。',
+        details: [
+          '§18 年齡、§19 I/II 精神障礙或心智缺陷 → 欠缺或減低自我控制能力。',
+          '§19 III 原因自由行為：若精神障礙係「自行故意或過失招致」（如明知喝醉會失控仍喝酒殺人），不得免責，須回頭檢驗自陷行為當時（如喝酒時）是故意或過失。',
+          '§16 違法性認識錯誤（對「法律」誤解）：分禁止錯誤（不知該法律）、包攝錯誤、容許錯誤（誤解阻卻違法要件或自創阻卻違法事由），視可否避免決定免除或減輕。',
+          '阻卻罪責的緊急避難：被槍指著頭逼去殺人，生命對生命 R 不過關，但期待可能性降為零，得於 S 阻卻罪責。'
+        ],
+        examTip: '務必把「誤想防衛（事實誤認，第三步／錯誤層次）」與「容許錯誤（法律誤解，§16 第四步）」切乾淨！'
+      },
+      {
+        id: 'm10',
+        lesson: '第 11 課',
+        category: 'special',
+        catLabel: '特殊型態',
+        title: '複數行為人：正犯與共犯之界線',
+        summary: '正犯與共犯互斥，選定就不能跳來跳去；關鍵看對犯罪結果的距離與角色是否不可或缺。',
+        details: [
+          '多數正犯：各行為人獨立與結果有因果關係。間接正犯：利用不知情者（如郵差送炸彈包裹），因果透過工具人建立。',
+          '正犯／共犯互斥：不可「先論肇事逃逸正犯不成，再改論共犯」。',
+          '共同正犯：具有「共同行為決議＋犯罪分擔」，角色不可或缺，為「雙向的物理與心理因果」。',
+          '教唆犯：惹起原本無犯意者之犯意。幫助犯：對方本就有犯意，僅在旁提供助力（即使如借油壓剪結果門沒鎖完全沒用到，因果極弱，現行法仍可能成立幫助犯）。'
+        ],
+        examTip: '黑道大哥與小弟一起規劃、分配角色 → 升級論「共同正犯」；單純說服原本沒想殺人者去殺 → 「教唆犯」。'
+      }
+    ];
+
+    const SCENARIOS = [
+      {
+        id: 's1',
+        title: '醫院仇家補槍案',
+        tag: '相當因果關係',
+        facts: '甲開槍射擊仇人乙，乙中槍未死送醫急救。不料乙的另一仇家丙突然衝進病房，開槍將乙打死。問：甲是否成立殺人既遂？',
+        steps: [
+          {
+            label: '步驟 1：客觀（行為／因果／結果）',
+            status: 'fail',
+            verdict: '相當因果關係中斷',
+            explain: '甲有開槍行為、乙有死亡結果，且具備條件關係（若甲不開槍，乙不會在該醫院遇到丙）。但中間出現「丙衝進病房開槍」之介入情勢：依經驗法則「反常性極高」，且比較貢獻度，乙死亡之主要風險由丙實現，故否定甲之開槍行為與乙死亡結果間的相當因果關係。',
+            issue: '介入情勢 → 反常＋貢獻雙重否定。'
+          },
+          {
+            label: '步驟 2–4：後續檢討',
+            status: 'warn',
+            verdict: '轉論殺人未遂（2-1-3-4-5）',
+            explain: '乙之死亡既不可歸責於甲，殺人既遂即於第一步卡住而不成立。但甲仍有開槍殺人的行為與故意，應另行檢討「殺人未遂罪」（2 故意 → 1 開槍著手 → 3 無 R → 4 無 S → 5 非不能未遂），成立殺人未遂。',
+            issue: '既遂不成立 ≠ 無罪，務必接著討論未遂！'
+          }
+        ],
+        modelAnswer: '一、甲開槍致乙受傷後遭丙槍殺之行為，不成立刑法第 271 條第 1 項殺人既遂罪：\n（一）客觀上，甲開槍之行為與乙死亡結果間雖具條件關係，然自甲開槍至乙死亡間，介入丙突衝病房補槍之情勢。依相當因果關係判斷，此介入情勢具高度反常性；且比較貢獻度，乙死亡之主要危險係由丙實現而非甲。故甲之開槍行為與乙死亡結果間不具相當因果關係，不成立既遂。\n（二）另論殺人未遂罪（2-1-3-4-5）：甲主觀具殺人故意，客觀已開槍著手，無阻卻違法及罪責事由，且亦非不能未遂，故甲成立殺人未遂罪。'
+      },
+      {
+        id: 's2',
+        title: '平交道柵欄未告知案',
+        tag: '不作為＋具體危險犯',
+        facts: '承包商甲、乙負責維修平交道柵欄，卻未修妥且未告知站務單位。後續兩班列車經過時，柵欄未能正常起落。問：甲、乙成立何罪？',
+        steps: [
+          {
+            label: '步驟 1：行為（不作為＋§15）',
+            status: 'pass',
+            verdict: '具保證人地位，可罰',
+            explain: '挑「離犯罪結果最近的行為」，應挑「未告知」而非更早的「未修繕」。未告知屬對既存風險之不排除（不作為），因甲、乙承包工程，具「事實上承擔危險／監督危源」之保證人地位，且有資訊優勢，依 §15 具作為義務與可罰性。',
+            issue: '離結果最近的行為：未告知。'
+          },
+          {
+            label: '步驟 1：結果（具體危險犯）',
+            status: 'pass',
+            verdict: '個案認定有公共危險',
+            explain: '刑法 §184 為「具體危險犯」，需個案認定是否真的產生危險。本案已有兩班列車經過而柵欄未起落，即便當時無人通過，仍足認已致生公眾往來之危險。',
+            issue: '具體危險犯必須寫出個案判斷理由。'
+          }
+        ],
+        modelAnswer: '一、甲、乙未告知柵欄故障之行為，可能成立刑法第 184 條之罪：\n（一）客觀上，應以距危險結果最近之「未告知」為審查行為，其屬對既存風險之不排除，為不作為。甲、乙既已承包工程，具事實上承擔危險（監督危源）之保證人地位，且具資訊優勢，依刑法第 15 條負有告知義務，故不作為具可罰性。又本罪為具體危險犯，兩班列車經過時柵欄未能起落，個案上已致生公眾往來之危險。\n（二）接續檢驗主觀故意／過失、違法性及罪責……'
+      },
+      {
+        id: 's3',
+        title: '放火致消防員殉職案',
+        tag: '職業危險承擔',
+        facts: '甲故意放火燒屋，消防員乙見狀依職責衝入火場救火，不幸遭濃煙與火勢波及死亡。問：乙的死亡能否歸責於甲？',
+        steps: [
+          {
+            label: '步驟 1：相當因果（輔助標準）',
+            status: 'warn',
+            verdict: '職業危險承擔之爭點',
+            explain: '撲馬課程指出，當行為（放火）與死亡結果間介入消防員「衝入救火」，可搭配輔助標準「職業危險承擔」：衝入火場屬消防員職業範圍內本來就會有的危險，若採嚴格職業危險承擔，傾向否定甲放火與乙死亡間的相當因果關係（但亦強調此非絕對，考試應點出爭點並陳理由）。',
+            issue: '區分「職業本來就有的危險」與「其他異常危險」。'
+          },
+          {
+            label: '提醒：未涉及的罪名',
+            status: 'pass',
+            verdict: '放火罪本身仍需檢討',
+            explain: '即便否定對乙死亡之殺人／過失致死歸責，甲的放火罪（公共危險罪章）本身仍獨立審查成立。',
+            issue: '一題多罪時，九大犯罪要跑乾淨。'
+          }
+        ],
+        modelAnswer: '一、客觀上，甲放火之行為與消防員乙死亡間雖具條件關係，然乙係自行衝入火場救火而身亡，屬介入情勢。依相當因果關係之輔助標準「職業危險承擔」理論，救火受困係消防員職業範圍內固有之風險，應由其職業角色承擔，故甲之放火行為與乙死亡結果間（可論否定）相當因果關係。惟甲本身之放火罪仍應另行論處。'
+      },
+      {
+        id: 's4',
+        title: '誤以為遭攻擊反擊案',
+        tag: '誤想防衛 vs 偶然防衛',
+        facts: '甲在暗巷中，見乙伸手進口袋，誤以為乙要掏槍射擊自己，遂先發制人推倒乙致乙受傷。事後查明乙只是想掏鑰匙。問：甲成立何罪？',
+        steps: [
+          {
+            label: '步驟 1–2：構成要件該當',
+            status: 'pass',
+            verdict: '故意傷害構成要件該當',
+            explain: '甲推人致乙受傷，具行為、因果、結果；主觀上甲知道自己在推人且會使人受傷，故傷害構成要件該當。',
+            issue: '不要一開始就在步驟 2 否定傷害故意。'
+          },
+          {
+            label: '步驟 3：阻卻違法（誤想防衛）',
+            status: 'warn',
+            verdict: '欠缺客觀防衛情狀 → 三說並陳',
+            explain: '客觀上乙只是掏鑰匙，根本沒有「現在不法侵害」，不能主張正當防衛。此屬「對事實之誤認」（誤想防衛，非 §16 對法律誤解之容許錯誤）。學說有三種解法：① 直接判過失 ② 類推適用判過失 ③ 仍判故意罪名但依過失之刑責處斷。',
+            issue: '與「偶然防衛（有防衛事實但不知）」完全相反！'
+          }
+        ],
+        modelAnswer: '一、甲推倒乙致傷之行為，可能成立刑法第 277 條第 1 項傷害罪：\n（一）客觀上甲推人致乙受傷，主觀上亦具傷害故意，構成要件該當。\n（二）違法性層次：乙僅係掏鑰匙，客觀上並無現在不法侵害，甲不得主張正當防衛。然甲主觀上誤認侵害存在，係屬「對事實之誤認」之誤想防衛（非 §16 容許錯誤）。依學說三種處理方式（限制責任理論、類推適用、法律效果限制罪責說），若甲之誤認係可避免，應論以過失傷害罪（或僅依過失之罪責／刑度論處）。'
+      },
+      {
+        id: 's5',
+        title: '借油壓剪卻未用到案',
+        tag: '複數行為人／幫助犯',
+        facts: '乙打算潛入丙宅行竊，告知甲後，甲出借一支油壓剪給乙剪鐵窗。乙到場後發現丙沒鎖門，直接開門竊得財物，完全沒用到油壓剪。問：甲有無刑責？',
+        steps: [
+          {
+            label: '角色定性：正犯 vs 共犯',
+            status: 'pass',
+            verdict: '討論竊盜罪之「幫助犯」',
+            explain: '甲未進入行竊，亦非與乙共同決議分擔之不可或缺角色，故非正犯或共同正犯。且乙原本就有行竊犯意，非由甲惹起，故亦非教唆犯，應討論「幫助犯」。',
+            issue: '正犯與共犯互斥，不可跳來跳去。'
+          },
+          {
+            label: '幫助犯因果爭點',
+            status: 'warn',
+            verdict: '物理因果極弱仍可能成立',
+            explain: '本案在物理上「非 P 則非 Q」不成立（乙根本沒用到油壓剪），屬幫助犯因果極弱之典型案例。但課程明確提醒：我國現行法設計下，提供油壓剪仍可能成立竊盜罪之幫助犯（亦得論以心理幫助）。',
+            issue: '經典記誦案例：沒用到的油壓剪！'
+          }
+        ],
+        modelAnswer: '一、甲出借油壓剪予乙之行為，可能成立刑法第 320 條第 1 項竊盜罪之幫助犯（§30）：\n（一）乙本具竊盜犯意，甲僅於旁提供工具，未分擔構成要件行為，非正犯或教唆犯。\n（二）雖乙到場因門未鎖而未實際使用該油壓剪，物理上欠缺條件關係；然依現行法與課程見解，甲提供助力之行為因果雖弱（亦可考慮對乙之心理強化），仍可能成立竊盜罪之幫助犯。'
+      }
+    ];
+
+    const TEMPLATES = [
+      {
+        id: 't1',
+        title: '模板 1｜不作為犯（第 2 課）',
+        tag: '第一步：行為',
+        body: '一、客觀上，某甲（未救護／未告知／未維護）之行為，係屬「對既存風險之不排除」，在刑法上為不作為。\n不作為欲予處罰，須具備作為義務，故需認定某甲有無保證人地位。本案某甲依（法律規定／危險前行為／場所管理者／事實上承擔危險），係屬社會大眾信賴並期待其排除風險之人，具備保證人地位而負有作為義務。\n某甲該作為而不作為，依刑法第 15 條規定，其不作為具備可罰性。'
+      },
+      {
+        id: 't2',
+        title: '模板 2｜相當因果關係與介入情勢（第 4 課）',
+        tag: '第一步：因果',
+        body: '一、客觀上，某甲之（前行為）與被害人之（結果）間，具有條件關係（若係不作為，則採準因果關係：若甲作為，結果高度可能不致發生）。\n惟自甲之行為至結果發生間，介入（第三人／被害人／醫療失誤）之情勢，故須檢驗相當因果關係：\n1. 反常性判斷：依經驗法則，該介入情勢（具高度反常性／尚屬正常）。\n2. 貢獻度比較：（前行為／介入情勢）對最後結果之危險實現貢獻較高。\n3. 輔助標準檢視：（如適用：被害人自我負責／故意回溯禁止／職業危險承擔）。\n綜上，甲之行為與結果間（具備／不具備）相當因果關係。'
+      },
+      {
+        id: 't3',
+        title: '模板 3｜不能未遂 A+B 結構（第 5 課）',
+        tag: '未遂 2-1-3-4-5',
+        body: '一、主觀上，某甲具（犯罪）故意。\n二、客觀上，依主客觀混合說，以甲之主觀犯罪計畫觀察，其行為已達著手階段。\n三、甲無阻卻違法事由。\n四、甲具罪責，暫成立（犯罪）未遂。\n五、然依刑法第 26 條規定，須檢驗不能未遂（A+B）：\n（一）A 不能發生犯罪結果：依「主體不能 → 客體不能 → 方法不能」之順序檢視，本案係屬（○○不能），符合 A 要件。\n（二）B 又無危險：甲（係出於重大無知，無危險／非出於重大無知，仍有危險）。\n結論：甲（依 §26 不罰／仍成立普通未遂罪）。'
+      },
+      {
+        id: 't4',
+        title: '模板 4｜客體錯誤 vs 打擊錯誤（第 6 課）',
+        tag: '第二步：故意',
+        body: '二、主觀上，甲對於行為具認知；惟就結果而言，甲主觀所想之結果為（乙死亡／甲罪之客體），客觀上實際發生之結果卻為（丙死亡／乙罪之客體），主客觀顯不一致。\n檢視本案流程有無偏離：\n- 若無偏離 → 屬「客體錯誤」，原則採法定符合說（條文僅規定「人」，想殺人亦有他人死亡，尚屬一致），故意成立。\n- 若有偏離 → 屬「打擊錯誤」，採具體符合說（主客觀須具體一致），故意不成立，另行討論過失犯與對原目標之未遂犯。'
+      },
+      {
+        id: 't5',
+        title: '模板 5｜誤想防衛／誤想避難（第 9 課）',
+        tag: '第三步：違法性',
+        body: '三、違法性：本案客觀上並無（現在不法侵害／緊急危難），不符合（正當防衛／緊急避難）之客觀要件，無法阻卻違法。\n惟甲主觀上係「對事實發生誤認」，屬誤想（防衛／避難）系列，有別於對法律誤解之 §16 容許錯誤。學說對誤想系列有三種處理路徑：\n1. 直接以過失論處；\n2. 類推適用判過失；\n3. 仍認故意罪名，但依過失之罪責／刑度論處。'
+      },
+      {
+        id: 't6',
+        title: '模板 6｜原因自由行為 §19 III（第 10 課）',
+        tag: '第四步：罪責',
+        body: '四、有責性：甲於行為當時雖處於精神障礙或心智缺陷狀態，原得依刑法第 19 條第 1、2 項主張不罰或減輕。惟依同條第 3 項規定，若該狀態係甲「因故意或過失自行招致」者，不適用免責規定（原因自由行為）。\n本案甲於（喝酒／用藥）等自陷行為當時，對於後續可能侵害法益（具備故意／具備預見可能性而有過失），故仍應負相應之（故意／過失）刑責。'
+      }
+    ];
+
+    const QUIZ = [
+      {
+        id: 1,
+        lesson: '第 1 課',
+        q: '依據撲馬課程的解題架構，若是審查「未遂犯」，步驟順序為何？',
+        options: ['1 → 2 → 3 → 4', '2 → 1 → 3 → 4 → 5（不能未遂）', '3 → 2 → 1 → 4', '1 → 3 → 2 → 4 → 5'],
+        answer: 1,
+        explain: '未遂犯沒有過失未遂，故先審查「2 故意」，再審查「1 行為＋著手」，接著「3 R」、「4 S」，最後必加「5 不能未遂（§26 A+B）」。'
+      },
+      {
+        id: 2,
+        lesson: '第 2 課',
+        q: '行為被認定為「不作為」時，接下來應以何條文及概念作為是否具備可罰性的關鍵標準？',
+        options: ['§16＋不法意識', '§15＋保證人地位與作為義務', '§19＋期待可能性', '§26＋重大無知'],
+        answer: 1,
+        explain: '非純正不作為犯（對既存風險之不排除）須依刑法 §15 檢驗有無保證人地位與作為義務（純正不作為犯則屬例外）。'
+      },
+      {
+        id: 3,
+        lesson: '第 3 課',
+        q: '刑法 §184 條文中出現「致生公眾往來之危險者」，在結果類型上屬於哪一種犯罪？',
+        options: ['實害犯', '抽象危險犯', '具體危險犯', '純正身分犯'],
+        answer: 2,
+        explain: '條文要求產生「公眾往來之危險」者為具體危險犯，必須個案認定是否真的發生危險。'
+      },
+      {
+        id: 4,
+        lesson: '第 4 課',
+        q: '在判斷相當因果關係之「介入情勢」時，下列何者「不屬於」課程提到的三個輔助標準？',
+        options: ['被害人自我負責', '故意回溯禁止', '職業危險承擔', '信賴原則'],
+        answer: 3,
+        explain: '三個輔助標準為：被害人自我負責、故意回溯禁止、職業危險承擔。「信賴原則」則是過失犯（第 7 課）的概念。'
+      },
+      {
+        id: 5,
+        lesson: '第 5 課',
+        q: '討論刑法 §26 不能未遂之「A 不能發生犯罪結果」時，正確的檢驗順序為何？',
+        options: ['方法不能 → 客體不能 → 主體不能', '客體不能 → 方法不能 → 主體不能', '主體不能 → 客體不能 → 方法不能', '三者可任意對調，沒有順序'],
+        answer: 2,
+        explain: '必須先看「主體不能」（例如不作為缺保證人地位），再看「客體不能」，最後才看「方法不能」。'
+      },
+      {
+        id: 6,
+        lesson: '第 6 課',
+        q: '關於故意之事實錯誤，課程中整理「客體錯誤」與「打擊錯誤」的原則學說搭配為何？',
+        options: [
+          '兩者皆採法定符合說',
+          '客體錯誤採法定符合說；打擊錯誤採具體符合說',
+          '客體錯誤採具體符合說；打擊錯誤採法定符合說',
+          '兩者皆採主客觀混合說'
+        ],
+        answer: 1,
+        explain: '無偏離之「客體錯誤」原則採法定符合說（故意成立）；有偏離之「打擊錯誤」採具體符合說（故意不成立，轉論過失＋未遂）。'
+      },
+      {
+        id: 7,
+        lesson: '第 7 課',
+        q: '申論寫作討論「過失」時，課程強調要把法條「應注意、能注意」轉換成哪兩個學術用語？',
+        options: [
+          '反常性、貢獻度',
+          '必要性、衡平性',
+          '預見可能性、迴避可能性',
+          '防衛意思、避難意思'
+        ],
+        answer: 2,
+        explain: '應注意 ＝ 預見可能性；能注意 ＝ 迴避可能性。只抄法條文字難以展現論證層次。'
+      },
+      {
+        id: 8,
+        lesson: '第 8 課',
+        q: '關於「正當防衛」與「緊急避難」的區分與要件，下列敘述何者正確？',
+        options: [
+          '害到無辜第三人時，應主張正當防衛',
+          '緊急避難比正當防衛多出「衡平性」之檢驗',
+          '防禦者無意圖挑唆時，完全不得防衛',
+          '緊急避難若衡平性沒過，可以直接無罪'
+        ],
+        answer: 1,
+        explain: '侵害無辜第三人時為緊急避難，且須多檢驗「衡平性（法益權衡）」；若必要性或衡平性沒過，皆屬「避難過當」（仍成罪但減輕）。'
+      },
+      {
+        id: 9,
+        lesson: '第 9 課',
+        q: '「客觀上有正當防衛事實，但行為人自己不知道（無防衛意思）」，應稱為什麼？',
+        options: ['誤想防衛', '偶然防衛', '容許錯誤', '禁止錯誤'],
+        answer: 1,
+        explain: '偶然防衛＝客觀有、主觀不知（不算正當防衛）；誤想防衛＝客觀無、主觀以為有（對事實誤認）。'
+      },
+      {
+        id: 10,
+        lesson: '第 10 課',
+        q: '被歹徒持槍抵住頭部逼迫去殺人，保護自己生命侵害他人生命雖無法通過 R（緊急避難衡平性），但仍得於何處主張阻卻罪責？',
+        options: ['§19 III 原因自由行為', 'S 階段之「期待可能性」降為零', '§16 禁止錯誤', '§26 不能未遂'],
+        answer: 1,
+        explain: '生命對生命在緊急避難衡平性不會過，但一般人在該情境下期待可能性降為零，得於第四步 S 主張阻卻罪責。'
+      }
+    ];
+
+    // ---------- STATE ----------
+    let state = {
+      activeTab: 'overview',
+      overviewMode: 'normal', // 'normal' | 'attempt'
+      selectedStepId: 'step1',
+      masteredLessons: [],
+      moduleSearch: '',
+      moduleCategory: 'all',
+      selectedScenarioId: 's1',
+      templateSearch: '',
+      quizAnswers: {} // { qId: optionIndex }
+    };
+
+    try {
+      const saved = localStorage.getItem('criminal_law_116_progress');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.masteredLessons)) {
+          state.masteredLessons = parsed.masteredLessons;
+        }
+      }
+    } catch (e) {
+      // ignore storage errors in restricted contexts
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('criminal_law_116_progress', JSON.stringify({
+          masteredLessons: state.masteredLessons
+        }));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    // ---------- HELPERS ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製到剪貼簿')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿');
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ---------- RENDERING ----------
+    function updateGlobalProgress() {
+      const count = state.masteredLessons.length;
+      const pct = Math.round((count / LESSONS.length) * 100);
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('globalProgressText').textContent = `${count}/${LESSONS.length}`;
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('tab-inactive', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderOverview() {
+      const steps = state.overviewMode === 'normal' ? STEPS_NORMAL : STEPS_ATTEMPT;
+      if (!steps.some(s => s.id === state.selectedStepId)) {
+        state.selectedStepId = steps[0].id;
+      }
+
+      const modeNormalBtn = document.getElementById('modeNormalBtn');
+      const modeAttemptBtn = document.getElementById('modeAttemptBtn');
+      if (state.overviewMode === 'normal') {
+        modeNormalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 transition-colors';
+        modeAttemptBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors';
+      } else {
+        modeAttemptBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 transition-colors';
+        modeNormalBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors';
+      }
+
+      const grid = document.getElementById('stepFlowGrid');
+      grid.className = state.overviewMode === 'normal'
+        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'
+        : 'grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3';
+
+      grid.innerHTML = steps.map(s => {
+        const selected = s.id === state.selectedStepId;
+        return `
+          <button data-step-id="${s.id}" class="step-card text-left rounded-2xl border p-4 transition-all ${s.color} ${selected ? 'ring-2 ring-slate-900 shadow-md -translate-y-0.5' : 'hover:shadow-sm opacity-90 hover:opacity-100'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${s.badge}">${s.order}</span>
+              <span class="text-xs font-semibold opacity-80">${escapeHtml(s.tag)}</span>
+            </div>
+            <div class="font-bold text-sm sm:text-base mb-1">${escapeHtml(s.title)}</div>
+            <p class="text-xs leading-relaxed opacity-85 line-clamp-3">${escapeHtml(s.summary)}</p>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.step-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedStepId = btn.dataset.stepId;
+          renderOverview();
+        });
+      });
+
+      const current = steps.find(s => s.id === state.selectedStepId);
+      const detail = document.getElementById('stepDetailCard');
+      detail.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div class="space-y-3 flex-1">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${current.badge}">${current.order}</span>
+              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(current.tag)}：${escapeHtml(current.title)}</h3>
+            </div>
+            <p class="text-sm text-slate-600">${escapeHtml(current.summary)}</p>
+            <ul class="space-y-2 pt-1">
+              ${current.checkpoints.map(cp => `
+                <li class="flex items-start gap-2 text-sm text-slate-700 leading-relaxed">
+                  <i data-lucide="check-square" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span>${escapeHtml(cp)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="md:w-80 shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">申論起手句</span>
+              <button id="copyStepTplBtn" class="text-xs text-sky-700 hover:text-sky-900 font-medium flex items-center gap-1">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製
+              </button>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(current.template)}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('copyStepTplBtn').addEventListener('click', () => copyText(current.template));
+
+      const checklist = document.getElementById('lessonChecklist');
+      checklist.innerHTML = LESSONS.map(l => {
+        const checked = state.masteredLessons.includes(l.id);
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:bg-white'}">
+            <input type="checkbox" data-lesson-id="${l.id}" ${checked ? 'checked' : ''} class="lesson-cb mt-0.5 w-4 h-4 rounded accent-emerald-600" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold ${checked ? 'text-emerald-900 line-through' : 'text-slate-900'}">${escapeHtml(l.title)}</div>
+              <div class="text-xs text-slate-500 mt-0.5 leading-snug">${escapeHtml(l.focus)}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      checklist.querySelectorAll('.lesson-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = Number(cb.dataset.lessonId);
+          if (cb.checked) {
+            if (!state.masteredLessons.includes(id)) state.masteredLessons.push(id);
+          } else {
+            state.masteredLessons = state.masteredLessons.filter(x => x !== id);
+          }
+          saveProgress();
+          updateGlobalProgress();
+          renderOverview();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderModules() {
+      const categories = [
+        { id: 'all', label: '全部' },
+        { id: 'step1', label: '第一步：客觀' },
+        { id: 'step2', label: '第二步：主觀' },
+        { id: 'step3', label: '第三步：違法性' },
+        { id: 'step4', label: '第四步：罪責' },
+        { id: 'special', label: '特殊型態' }
+      ];
+
+      const chipWrap = document.getElementById('moduleFilterChips');
+      chipWrap.innerHTML = categories.map(c => {
+        const active = state.moduleCategory === c.id;
+        return `<button data-cat="${c.id}" class="cat-chip px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">${escapeHtml(c.label)}</button>`;
+      }).join('');
+
+      chipWrap.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.moduleCategory = btn.dataset.cat;
+          renderModules();
+        });
+      });
+
+      const q = state.moduleSearch.trim().toLowerCase();
+      const filtered = MODULES.filter(m => {
+        if (state.moduleCategory !== 'all' && m.category !== state.moduleCategory) return false;
+        if (!q) return true;
+        const hay = [m.title, m.summary, m.lesson, m.catLabel, m.examTip, ...m.details].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('modulesCount').textContent = `顯示 ${filtered.length} / ${MODULES.length} 個核心考點模組`;
+
+      const grid = document.getElementById('modulesGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">找不到符合關鍵字的考點，請試試其他字詞（如：保證人、§26、打擊錯誤）。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(m.catLabel)}</span>
+            <span class="text-xs font-medium text-slate-400">${escapeHtml(m.lesson)}</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">${escapeHtml(m.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${escapeHtml(m.summary)}</p>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed flex-1">
+            ${m.details.map(d => `<li class="flex items-start gap-2"><span class="text-slate-400 mt-1">•</span><span>${escapeHtml(d)}</span></li>`).join('')}
+          </ul>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 leading-relaxed flex items-start gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <span><strong>考點提醒：</strong>${escapeHtml(m.examTip)}</span>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSimulator() {
+      const btnWrap = document.getElementById('scenarioButtons');
+      btnWrap.innerHTML = SCENARIOS.map(s => {
+        const active = s.id === state.selectedScenarioId;
+        return `
+          <button data-scenario-id="${s.id}" class="scenario-btn px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            ${escapeHtml(s.title)}
+          </button>
+        `;
+      }).join('');
+
+      btnWrap.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedScenarioId = btn.dataset.scenarioId;
+          renderSimulator();
+        });
+      });
+
+      const sc = SCENARIOS.find(s => s.id === state.selectedScenarioId) || SCENARIOS[0];
+      const ws = document.getElementById('simulatorWorkspace');
+
+      const statusMeta = {
+        pass: { cls: 'bg-emerald-50 border-emerald-200 text-emerald-800', badge: 'bg-emerald-600 text-white' },
+        warn: { cls: 'bg-amber-50 border-amber-200 text-amber-900', badge: 'bg-amber-600 text-white' },
+        fail: { cls: 'bg-rose-50 border-rose-200 text-rose-900', badge: 'bg-rose-600 text-white' }
+      };
+
+      ws.innerHTML = `
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">${escapeHtml(sc.tag)}</span>
+              <span class="text-xs text-slate-400">題幹事實</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">${escapeHtml(sc.title)}</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(sc.facts)}</p>
+          </div>
+
+          <div class="space-y-3">
+            ${sc.steps.map(st => {
+              const meta = statusMeta[st.status] || statusMeta.warn;
+              return `
+                <div class="rounded-2xl border p-4 space-y-2 ${meta.cls}">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold">${escapeHtml(st.label)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${meta.badge}">${escapeHtml(st.verdict)}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(st.explain)}</p>
+                  <div class="text-xs font-semibold opacity-90">核心考點：${escapeHtml(st.issue)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 card-shadow sticky top-32 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-sm font-bold text-amber-300">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                <span>三等警特擬答骨架</span>
+              </div>
+              <button id="copyModelAnswerBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white flex items-center gap-1 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製擬答
+              </button>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed text-slate-200 whitespace-pre-line bg-slate-800/70 rounded-xl p-4 border border-slate-700">${escapeHtml(sc.modelAnswer)}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copyModelAnswerBtn').addEventListener('click', () => copyText(sc.modelAnswer));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTemplates() {
+      const q = state.templateSearch.trim().toLowerCase();
+      const filtered = TEMPLATES.filter(t => {
+        if (!q) return true;
+        return (t.title + t.tag + t.body).toLowerCase().includes(q);
+      });
+
+      const list = document.getElementById('templatesList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">找不到符合的模板。</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(t.tag)}</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(t.title)}</h3>
+            </div>
+            <button data-copy-tpl="${t.id}" class="copy-tpl-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製模板
+            </button>
+          </div>
+          <pre class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4 whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(t.body)}</pre>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.copy-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = TEMPLATES.find(x => x.id === btn.dataset.copyTpl);
+          if (item) copyText(item.body);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      QUIZ.forEach(q => {
+        if (state.quizAnswers[q.id] === q.answer) score++;
+      });
+      document.getElementById('quizScoreDisplay').textContent = `${score} / ${QUIZ.length}`;
+
+      const list = document.getElementById('quizList');
+      list.innerHTML = QUIZ.map((q, idx) => {
+        const picked = state.quizAnswers[q.id];
+        const answered = picked !== undefined;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">第 ${idx + 1} 題</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">${escapeHtml(q.lesson)}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${escapeHtml(q.q)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, oi) => {
+                let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+                if (answered) {
+                  if (oi === q.answer) {
+                    cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                  } else if (oi === picked && picked !== q.answer) {
+                    cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                  } else {
+                    cls = 'border-slate-200 bg-white text-slate-400';
+                  }
+                }
+                return `
+                  <button data-qid="${q.id}" data-oi="${oi}" class="quiz-opt text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-colors ${cls}">
+                    ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="rounded-xl p-3 text-xs leading-relaxed ${picked === q.answer ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'}">
+                <strong>${picked === q.answer ? '答對了！' : '再想一下：'}</strong>${escapeHtml(q.explain)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const oi = Number(btn.dataset.oi);
+          state.quizAnswers[qid] = oi;
+          renderQuiz();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('modeNormalBtn').addEventListener('click', () => {
+      state.overviewMode = 'normal';
+      renderOverview();
+    });
+    document.getElementById('modeAttemptBtn').addEventListener('click', () => {
+      state.overviewMode = 'attempt';
+      renderOverview();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state.masteredLessons = [];
+      saveProgress();
+      updateGlobalProgress();
+      renderOverview();
+      showToast('已重設複習進度');
+    });
+
+    document.getElementById('moduleSearchInput').addEventListener('input', (e) => {
+      state.moduleSearch = e.target.value;
+      renderModules();
+    });
+
+    document.getElementById('templateSearchInput').addEventListener('input', (e) => {
+      state.templateSearch = e.target.value;
+      renderTemplates();
+    });
+
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      renderQuiz();
+      showToast('已清空答案，可重新作答');
+    });
+
+    // ---------- INIT ----------
+    updateGlobalProgress();
+    renderOverview();
+    renderModules();
+    renderSimulator();
+    renderTemplates();
+    renderQuiz();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
